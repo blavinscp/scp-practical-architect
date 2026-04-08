@@ -52,7 +52,7 @@ BANNER
 
 # ----- 1. create scratch -----
 echo
-echo "[1/6] Creating scratch org..."
+echo "[1/7] Creating scratch org..."
 sf org create scratch \
   --definition-file config/project-scratch-def.json \
   --alias "$ALIAS" \
@@ -63,7 +63,7 @@ sf org create scratch \
 
 # ----- 2. install OmniStudio managed package -----
 echo
-echo "[2/6] Installing OmniStudio managed package $OMNISTUDIO_PKG_ID (go get coffee — this is the slow step)..."
+echo "[2/7] Installing OmniStudio managed package $OMNISTUDIO_PKG_ID (go get coffee — this is the slow step)..."
 if ! sf package install \
   --package "$OMNISTUDIO_PKG_ID" \
   --target-org "$ALIAS" \
@@ -87,25 +87,36 @@ fi
 
 # ----- 3. deploy source -----
 echo
-echo "[3/6] Deploying source metadata..."
+echo "[3/7] Deploying source metadata..."
 sf project deploy start --target-org "$ALIAS" \
   || { echo "STEP 3 FAILED: source deploy failed. Check the deploy report above." >&2; exit 1; }
 
 # ----- 4. assign permset -----
 echo
-echo "[4/6] Assigning Architect_Exam permission set..."
+echo "[4/7] Assigning Architect_Exam permission set..."
 sf org assign permset --name Architect_Exam --target-org "$ALIAS" \
   || { echo "STEP 4 FAILED: could not assign Architect_Exam permset." >&2; exit 1; }
+sf org assign permset --name OmniStudioAdmin --target-org "$ALIAS" \
+  || { echo "STEP 4 FAILED: could not assign OmniStudioAdmin permset." >&2; exit 1; }
 
 # ----- 5. smoke test the mock services -----
 echo
-echo "[5/6] Smoke-testing mock services..."
+echo "[5/7] Smoke-testing mock services..."
 sf apex run --file scripts/apex/smoke-mocks.apex --target-org "$ALIAS" \
   || { echo "STEP 5 FAILED: smoke test failed — mocks may not be behaving as the rubric expects. DO NOT hand this org to a candidate until this passes." >&2; exit 1; }
 
-# ----- 6. credentials + open -----
+# ----- 6. activate starter Data Mappers -----
+# OmniDataTransform.IsActive is not honored on deploy and the Designer does
+# not expose an Activate button for candidate-authored DRs in this package
+# version, so we flip the flag via DML. Idempotent.
 echo
-echo "[6/6] Generating password and opening org..."
+echo "[6/7] Activating starter Data Mappers..."
+sf apex run --file scripts/apex/activate-datamappers.apex --target-org "$ALIAS" \
+  || { echo "STEP 6 FAILED: could not activate starter Data Mappers. Check that DRExtractProviderById and DRLoadProvider deployed cleanly." >&2; exit 1; }
+
+# ----- 7. credentials + open -----
+echo
+echo "[7/7] Generating password and opening org..."
 sf org generate password --target-org "$ALIAS" >/dev/null 2>&1 || true
 sf org display user --target-org "$ALIAS"
 sf org open --target-org "$ALIAS"

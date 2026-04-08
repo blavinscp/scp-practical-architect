@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniDataTransform xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <assignmentRulesUsed>false</assignmentRulesUsed>
+    <deletedOnSuccess>false</deletedOnSuccess>
+    <errorIgnored>false</errorIgnored>
+    <expectedInputJson>{
+  &quot;verificationFailureReason&quot; : &quot;&quot;,
+  &quot;specialty&quot; : &quot;Emergency Medicine&quot;,
+  &quot;licenseState&quot; : &quot;LA&quot;,
+  &quot;verificationJobId&quot; : &quot;&quot;,
+  &quot;providerId&quot; : &quot;a0Fdi0000053p37EAA&quot;,
+  &quot;npi&quot; : &quot;123456&quot;,
+  &quot;verifiedAt&quot; : null,
+  &quot;licenseNumber&quot; : &quot;LA-123456&quot;,
+  &quot;providerName&quot; : &quot;PRV-00001&quot;,
+  &quot;status&quot; : &quot;Draft&quot;
+}</expectedInputJson>
+    <fieldLevelSecurityEnabled>true</fieldLevelSecurityEnabled>
+    <inputType>JSON</inputType>
+    <isManagedUsingStdDesigner>false</isManagedUsingStdDesigner>
+    <name>DRLoadProvider</name>
+    <nullInputsIncludedInOutput>false</nullInputsIncludedInOutput>
+    <omniDataTransformItem>
+        <disabled>true</disabled>
+        <filterGroup>0.0</filterGroup>
+        <filterOperator>=</filterOperator>
+        <globalKey>65ffa0ec-45ca-460c-bd2e-47fe7ffe4793</globalKey>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <migrationValue>FAKEMAPPING</migrationValue>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>dfeebee3-0dd0-45b2-8253-a3af56840059</globalKey>
+        <inputFieldName>verificationJobId</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Verification_Job_Id__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>56356b50-3ecb-4439-91d1-c79dfc2b03e3</globalKey>
+        <inputFieldName>verifiedAt</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Verified_At__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>afdc9610-df96-4661-ae36-f810739d4331</globalKey>
+        <inputFieldName>licenseState</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>License_State__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>31ddbcc2-32a8-4875-8995-7d361b5cb202</globalKey>
+        <inputFieldName>providerName</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Name</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>2e11c928-ac51-43ec-8e95-b23c7eb7e7ee</globalKey>
+        <inputFieldName>status</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Status__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>dab62c04-3407-4049-8941-378a3e86dc96</globalKey>
+        <inputFieldName>specialty</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Specialty__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>0f5bd0fb-a777-4fd4-a6aa-584d1986f726</globalKey>
+        <inputFieldName>providerId</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Id</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>bf460464-abbe-4b43-979d-83960563de16</globalKey>
+        <inputFieldName>verificationFailureReason</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>Verification_Failure_Reason__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>a218534f-4270-4c72-9cd8-3ffa48f8c120</globalKey>
+        <inputFieldName>npi</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>NPI__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <omniDataTransformItem>
+        <disabled>false</disabled>
+        <filterGroup>0.0</filterGroup>
+        <globalKey>bfb68a72-49b0-4554-ae21-534e99535d2d</globalKey>
+        <inputFieldName>licenseNumber</inputFieldName>
+        <inputObjectQuerySequence>0.0</inputObjectQuerySequence>
+        <linkedObjectSequence>0.0</linkedObjectSequence>
+        <name>DRLoadProvider</name>
+        <outputCreationSequence>1.0</outputCreationSequence>
+        <outputFieldName>License_Number__c</outputFieldName>
+        <outputObjectName>Provider__c</outputObjectName>
+        <requiredForUpsert>false</requiredForUpsert>
+        <upsertKey>false</upsertKey>
+    </omniDataTransformItem>
+    <outputType>SObject</outputType>
+    <previewJsonData>{
+  &quot;verificationFailureReason&quot; : &quot;&quot;,
+  &quot;specialty&quot; : &quot;Emergency Medicine&quot;,
+  &quot;licenseState&quot; : &quot;LA&quot;,
+  &quot;verificationJobId&quot; : &quot;&quot;,
+  &quot;npi&quot; : &quot;999999999&quot;,
+  &quot;verifiedAt&quot; : null,
+  &quot;licenseNumber&quot; : &quot;LA-123456&quot;,
+  &quot;providerName&quot; : &quot;PRV-00001&quot;,
+  &quot;status&quot; : &quot;Intake_Complete&quot;
+}</previewJsonData>
+    <processSuperBulk>false</processSuperBulk>
+    <responseCacheTtlMinutes>0.0</responseCacheTtlMinutes>
+    <rollbackOnError>false</rollbackOnError>
+    <sourceObjectDefault>false</sourceObjectDefault>
+    <synchronousProcessThreshold>0.0</synchronousProcessThreshold>
+    <type>Load</type>
+    <uniqueName>DRLoadProvider_1</uniqueName>
+    <versionNumber>1.0</versionNumber>
+    <xmlDeclarationRemoved>false</xmlDeclarationRemoved>
+</OmniDataTransform>

@@ -15,6 +15,9 @@
     },
     "emailAdministrationSettings": {
       "enableEnhancedEmailEnabled": true
+    },
+    "OmniStudioSettings": {
+      "enableOmniStudioMetadata": true
     }
   }
 }
