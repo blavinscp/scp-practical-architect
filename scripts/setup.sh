@@ -85,11 +85,35 @@ HINT
   exit 1
 fi
 
-# ----- 3. deploy source -----
+# ----- 3. deploy source (two passes) -----
+#
+# OmniStudio's OmniDataTransform metadata cannot be bundled with unrelated
+# components in the same deploy request — it fails with an opaque
+# "unexpected error" regardless of retries or warm-up time. Deploying it
+# in isolation works reliably. So we split the deploy into two passes:
+#
+#   3a) everything EXCEPT omniDataTransforms
+#   3b) omniDataTransforms alone
+#
+# If you add a new top-level source folder under force-app/main/default,
+# add it to the first pass below or it will be silently skipped.
 echo
-echo "[3/7] Deploying source metadata..."
-sf project deploy start --target-org "$ALIAS" \
-  || { echo "STEP 3 FAILED: source deploy failed. Check the deploy report above." >&2; exit 1; }
+echo "[3a/7] Deploying base metadata (apex, objects, permsets, tabs, layouts)..."
+sf project deploy start \
+  --source-dir force-app/main/default/classes \
+  --source-dir force-app/main/default/objects \
+  --source-dir force-app/main/default/permissionsets \
+  --source-dir force-app/main/default/tabs \
+  --source-dir force-app/main/default/layouts \
+  --target-org "$ALIAS" \
+  || { echo "STEP 3a FAILED: base source deploy failed. Check the deploy report above." >&2; exit 1; }
+
+echo
+echo "[3b/7] Deploying OmniStudio Data Mappers in isolation..."
+sf project deploy start \
+  --source-dir force-app/main/default/omniDataTransforms \
+  --target-org "$ALIAS" \
+  || { echo "STEP 3b FAILED: Data Mapper deploy failed. OmniDataTransform deploys are fragile — if this persists, try running the command manually a moment later." >&2; exit 1; }
 
 # ----- 4. assign permset -----
 echo
