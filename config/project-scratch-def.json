@@ -1,0 +1,20 @@
+{
+  "orgName": "SCP Practical Architect Exam",
+  "edition": "enterprise",
+  "features": [
+    "OmnistudioDesigner",
+    "OmnistudioRuntime",
+    "EnableSetPasswordInApi"
+  ],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    },
+    "emailAdministrationSettings": {
+      "enableEnhancedEmailEnabled": true
+    }
+  }
+}
