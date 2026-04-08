@@ -72,4 +72,8 @@
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
+    <tabSettings>
+        <tab>Provider__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>
