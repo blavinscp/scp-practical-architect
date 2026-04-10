@@ -36,14 +36,35 @@ SCP Health is building a new Provider Onboarding workflow. A credentialing clerk
 +----------------+
 ```
 
+## Part 1: Code Review Warm-Up (~10 min)
+
+Before you start the design exercise, review three artifacts in the `review/` directory. Each one contains at least one anti-pattern or bug. For each artifact, be ready to:
+
+- **Name the issue(s)** — what's wrong?
+- **Explain the risk** — what breaks at scale, in production, or under load?
+- **Describe the fix** — what would you change and why?
+
+You don't need to write any code for this part — just read and prepare to discuss during the walkthrough.
+
+| # | Artifact | Location | What it does |
+|---|----------|----------|-------------|
+| 1 | **ContactTrigger** | `review/trigger/ContactTrigger.trigger` | An Apex trigger on Contact that maintains a `Contact_Count__c` rollup on Account. |
+| 2 | **Account_Stamp_Region flow** | `review/flow/Account_Stamp_Region.flow-meta.xml` | A record-triggered flow on Account that stamps a `Region__c` field based on `BillingState`. It maps CA/OR/WA → "West", NY/NJ → "East", everything else → "Other". |
+| 3 | **accountContactList / accountContactRow LWCs** | `review/lwc/` | A parent LWC that lists Contacts for an Account. Each Contact row has a "Mark Primary" button. Clicking it should set that Contact's name as the primary, displayed at the top of the list. The button click does nothing. |
+
+---
+
+## Part 2: Provider Onboarding — Design & Build
+
 ## Your deliverables — in 1 hour, including the walkthrough
 
 | Time | Activity |
 |------|----------|
-| 0–5 min | Read this brief, run `./scripts/setup.sh`, open the org |
-| 5–20 min | **Architecture diagram + decision bullets** |
-| 20–40 min | **Implement one vertical slice** of your choice in the scratch org |
-| 40–60 min | Walk the interviewer through your design and answer probes |
+| 0–5 min | Read this brief, open the org |
+| 5–15 min | **Code review** — skim the 3 artifacts in `review/`, note the issues |
+| 15–25 min | **Architecture diagram + decision bullets** for the Provider Onboarding scenario |
+| 25–40 min | **Implement one vertical slice** of your choice in the scratch org |
+| 40–60 min | Walk the interviewer through code review findings, your design, and answer probes |
 
 1. **Architecture diagram.** Any medium — whiteboard, Excalidraw, Miro, Lucidchart, draw.io, ASCII in a markdown file, a napkin in front of the webcam. We care about the thinking, not the tool.
 2. **Decision log.** Short bullets explaining your choices. Focus on: which integration patterns you picked and why, how you handle errors/retries, how you handle idempotency, what goes on the platform event payload, and how you reason about PHI/security.
