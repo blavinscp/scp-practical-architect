@@ -4,43 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Purpose
 
-This repo is the **SCP Technical Architect Practical Exam** — a timed, hands-on Salesforce integration-architecture exercise for candidates. Unlike the developer practical exam (`scp-practical-dev`), this one is **not** a bug-hunt. The candidate is given a scenario (Provider Onboarding & Verification), a minimally-scaffolded scratch org, and one hour (including the interviewer walkthrough) to:
+This repo is the **SCP Technical Architect Practical Exam** — a timed, 30-minute whiteboard architecture exercise for candidates. Unlike the developer practical exam (`scp-practical-dev`), this one is **not** a coding drill and does not require a scratch org. The candidate is given a scenario (Provider Onboarding & Verification), two code-review artifacts, and 30 minutes to:
 
-1. Design an integration architecture for a 3-leg flow (sync NPPES validation → async PSV verification → platform event fan-out)
-2. Implement ONE vertical slice of their choice in the org
-3. Walk the interviewer through the design and field probing questions
+1. Spot anti-patterns in 2 developer-authored artifacts (trigger, flow)
+2. Design an integration architecture for a 3-leg flow (sync NPPES validation → async PSV verification → platform event fan-out) on a whiteboard
+3. Walk the interviewer through findings and design choices, fielding probing questions
+
+**No coding, no scratch org, no deployments.** The repo is shared directly with candidates — they read the README, review the `review/` artifacts, and whiteboard their design.
 
 Reference solution, scoring rubric, test-data cheat sheet, and probing questions bank all live in `ARCHITECT_INTERVIEWER_NOTES.md` (**gitignored** — see below). **Do not leak that file's contents into README, commits, or responses visible to a candidate.** When asked to "fix" or "solve" the exam, treat it as implementing against the interviewer notes unless the user says otherwise.
 
 ## Commands
 
 ```bash
-# Scratch org setup (creates org, installs OmniStudio managed pkg, deploys source, assigns permset, smoke-tests mocks, opens browser)
-./scripts/setup.sh [alias]              # default alias: architect-exam
-                                        # ~8-12 min — OmniStudio managed pkg install is slow
-
-# Teardown
-./scripts/teardown.sh [alias]           # default alias: architect-exam
-
-# Smoke-test the mock services manually
-sf apex run --file scripts/apex/smoke-mocks.apex
-
-# Deploy / retrieve source
-sf project deploy start
-sf project retrieve start
-
 # Format
 npm run prettier
 npm run prettier:verify
+
+# Interviewer-only: scratch org setup for reference deployments (candidates do NOT use this)
+./scripts/setup.sh [alias]              # default alias: architect-exam
+./scripts/teardown.sh [alias]           # ~8-12 min — OmniStudio managed pkg install is slow
 ```
 
 ## Architecture notes
 
-- **SFDX source format**, API 66.0, single package directory (`force-app/`). Scratch-org definition is `config/project-scratch-def.json` (mirrors the dev-exam feature list).
-- **OmniStudio managed package** must be installed — the package ID is pinned in `scripts/setup.sh` as `OMNISTUDIO_PKG_ID`. If the install fails, refresh the pinned ID from a known-good reference org (e.g. `corehc-dev`) via `sf package installed list --target-org corehc-dev`.
-- **Scaffolding is intentionally minimal.** The candidate gets `Provider__c` + fields, the `Architect_Exam` permset, and two mock Apex services (`MockNppesService`, `MockPsvService`). They build all orchestration themselves: OmniScripts, Integration Procedures, DataRaptors, Flows, triggers, platform events. Do NOT add pre-built OmniStudio artifacts or flows — that removes signal from the exam.
+- **SFDX source format**, API 66.0, single package directory (`force-app/`). The `force-app/` directory exists as reference context for the design exercise — candidates can browse `Provider__c` fields and mock service class signatures but do not deploy anything.
+- **Mock service signatures are load-bearing.** `MockNppesService.lookup(String)`, `MockPsvService.submit(Id)`, `MockPsvService.simulateCallback(String, Boolean, String)` define the integration contracts candidates design against. The rubric assumes candidates reference these. Do not change the public signatures.
 - **Mock services have hidden test data.** `MockNppesService.lookup(npi)` returns NOT_FOUND for NPIs ending `0000` and throws `CalloutException` for NPIs ending `9999`. These patterns are documented **only** in `ARCHITECT_INTERVIEWER_NOTES.md` — do not mention them in `README.md` or any candidate-facing output.
-- **Pseudocode is acceptable for candidates.** The README allows the candidate's implementation slice to be pseudocode for OmniStudio pieces if they're more comfortable in Apex/Flow. This is a deliberate decision to broaden the candidate pool — do not "fix" the README to require OmniStudio.
+- **Code review artifacts in `review/`** are intentionally broken. Each has at least one anti-pattern. Do not fix them — the bugs are the exam.
+- **OmniStudio managed package** is available in the scratch org (for interviewers running the `reference-solution` branch) but is not mentioned in the candidate-facing README. The design exercise is tool-agnostic — candidates can propose OmniStudio, Flows, Apex, or any Salesforce orchestration pattern.
 
 ## Gitignore divergence from dev-exam repo
 
@@ -48,6 +40,6 @@ The dev-exam repo (`scp-practical-dev`) leaves `INTERVIEWER_NOTES.md` **commente
 
 ## Working in this repo
 
-- When editing scaffolding, default to preserving the exact shapes the mocks and rubric expect. The mock Apex signatures (`MockNppesService.lookup(String)`, `MockPsvService.submit(Id)`, `MockPsvService.simulateCallback(String, Boolean, String)`) are load-bearing — the rubric assumes candidates build against them.
-- If you're asked to add an exam artifact (OmniScript, flow, etc.) as "already done" for the candidate, push back — minimal scaffolding is a deliberate design choice.
-- If the OmniStudio package ID goes stale and you need to refresh it, only update `OMNISTUDIO_PKG_ID` in `scripts/setup.sh` — do not change any other setup step.
+- When editing the code review artifacts in `review/`, preserve or add the specific anti-patterns the rubric expects. The answer key in `ARCHITECT_INTERVIEWER_NOTES.md` references line numbers and specific patterns.
+- When editing mock service signatures, do not change the public API — the rubric assumes candidates design against them as-given.
+- The `reference-solution` branch contains a deployable Apex implementation (callback handler, scheduler, platform event, tests) from a prior version of the exam that included hands-on coding. It's still useful as interviewer reference for "what a built solution looks like" but is not part of the current 30-minute format.
